@@ -26,7 +26,7 @@ Download it from https://www.python.org/downloads/. On Windows, check the box
 ### 3. Start the server
 Windows:
 
-    python -m http.server 8080
+    python3 -m http.server 8080
 
 Mac/Linux:
 
