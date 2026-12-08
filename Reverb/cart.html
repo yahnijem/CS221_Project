@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="products.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+            <!-- Nav bar -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">REVERB.</a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#shop">Shop</a>
+                <!-- jumps to part of webpage -->
+                <a href="wishlist.html">Wishlist (<span id="wishlist-count">0</span>)</a> <!-- changes part of the text -->
+                <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+            </div>
+        </nav>
+    </header>
+
+
+    <main class="page-container">
+
+        <h1>Shopping Cart</h1>
+        <p>
+            You're one step closer to finding your sound!
+        </p>
+
+        <div class="cart-layout">
+
+            <!-- items added to the cart -->
+            <div id="cart-items"></div>
+
+            <!-- total cost of everything in the cart -->
+            <div class="order-summary">
+                <h2>Order Summary</h2>
+
+                <p>
+                    Subtotal: $<span id="subtotal">0.00</span>
+                </p>
+                <p>Shipping: Free</p>
+                <hr>
+
+                <h3>
+                    Total: $<span id="cart-total">0.00</span>
+                </h3>
+
+                <a href="checkout.html" id="checkout-button" class="button">Checkout</a>
+            </div>
+
+        </div>
+
+        <a href="index.html#shop" class="button">Continue Shopping</a>
+    </main>
+
+
+    <footer>
+        <h2>REVERB.</h2>
+        <p>For musicians, creators, and music lovers.</p>
+        <p>&copy; 2026 Reverb. All rights reserved.</p>
+    </footer>
+</body>
+</html>
