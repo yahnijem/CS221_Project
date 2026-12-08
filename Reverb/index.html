@@ -1,8 +1,116 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reverb | Music Store</title>
+    <title>REVERB | Music Store</title>
     <link rel="stylesheet" href="style.css">
-    <script src="products.js" 
+    <script src="products.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- navigation -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">REVERB</a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="#shop">Shop</a>
+                <a href="wishlist.html">
+                    Wishlist (<span id="wishlist-count">0</span>)
+                </a>
+                <a href="cart.html">
+                    Cart (<span id="cart-count">0</span>)
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- hero Banner -->
+        <section class="hero">
+            <div class="hero-text">
+                <p>FIND YOUR SOUND</p>
+
+                <h1>MAKE SOME NOISE</h1>
+
+                <p>
+                    Discover instruments, studio equipment, and music
+                    essentials to bring your creativity to life.
+                </p>
+
+                <a href="#shop" class="button">Shop Now</a>
+            </div>
+        </section>
+
+        <!-- Product Store -->
+        <section class="shop" id="shop">
+
+            <div class="shop-heading">
+                <h2>Explore Our Store</h2>
+
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Search products..."
+                    aria-label="Search products"
+                >
+            </div>
+
+            <!-- Product Categories -->
+            <div class="filters">
+
+                <button
+                    class="filter-button active"
+                    data-category="All">
+                    All
+                </button>
+
+                <button
+                    class="filter-button"
+                    data-category="Instruments">
+                    Instruments
+                </button>
+
+                <button
+                    class="filter-button"
+                    data-category="Equipment">
+                    Equipment
+                </button>
+
+                <button
+                    class="filter-button"
+                    data-category="Books">
+                    Books
+                </button>
+
+            </div>
+
+            <!-- products -->
+            <div class="product-grid" id="product-grid">
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <h2>REVERB</h2>
+
+        <p>
+            Find your sound. Create your music.
+        </p>
+
+        <p>
+            &copy; 2026 REVERB Music Store. All rights reserved.
+        </p>
+    </footer>
+
+</body>
+</html>

@@ -136,3 +136,182 @@ for (let i = 0; i < filterButtons.length; i++) {
         displayProducts();
     });
 }
+
+// Adds  product to the shopping cart
+function addToCart(id) {
+    let existingItem = cart.find(item => item.id === id);
+
+    if (existingItem) {
+        existingItem.quantity++;
+    } else {
+        cart.push({
+            id: id,
+            quantity: 1
+        });
+    }
+
+    saveData();
+    updateCounts();
+
+    alert("Product added to cart!");
+}
+
+
+// adds or removes a product from the wishlist
+function toggleWishlist(id) {
+    if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(item => item !== id);
+    } else {
+        wishlist.push(id);
+    }
+
+    saveData();
+    updateCounts();
+    displayProducts();
+}
+
+
+//displays the shopping cart
+function displayCart() {
+    if (cartItems === null) {
+        return;
+    }
+
+    cartItems.innerHTML = "";
+
+    let subtotal = 0;
+
+    if (cart.length === 0) {
+        cartItems.innerHTML =
+            '<p class="empty-message">Your cart is empty.</p>';
+    }
+
+    for (let i = 0; i < cart.length; i++) {
+        let item = cart[i];
+        let product = getProduct(item.id);
+
+        if (!product) continue;
+
+        let itemTotal = product.price * item.quantity;
+        subtotal += itemTotal;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <img src="${product.image}" alt="${product.name}">
+
+                <div class="cart-info">
+                    <h3>${product.name}</h3>
+                    <p>$${product.price.toFixed(2)}</p>
+
+                    <div class="quantity-controls">
+                        <button onclick="changeQuantity(${product.id}, -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="changeQuantity(${product.id}, 1)">+</button>
+                    </div>
+
+                    <p>Item total: $${itemTotal.toFixed(2)}</p>
+
+                    <button class="remove-button"
+                        onclick="removeFromCart(${product.id})">
+                        Remove
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
+    let subtotalElement = document.getElementById("subtotal");
+    let totalElement = document.getElementById("cart-total");
+
+    if (subtotalElement) {
+        subtotalElement.textContent = subtotal.toFixed(2);
+    }
+
+    if (totalElement) {
+        totalElement.textContent = subtotal.toFixed(2);
+    }
+}
+
+
+// changes the quantity of a cart item
+function changeQuantity(id, amount) {
+    let item = cart.find(item => item.id === id);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        removeFromCart(id);
+        return;
+    }
+
+    saveData();
+    updateCounts();
+    displayCart();
+}
+
+
+// removes a product from the cart
+function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
+
+    saveData();
+    updateCounts();
+    displayCart();
+}
+
+
+// displays the saved wishlist products
+function displayWishlist() {
+    if (wishlistItems === null) {
+        return;
+    }
+
+    wishlistItems.innerHTML = "";
+
+    if (wishlist.length === 0) {
+        wishlistItems.innerHTML =
+            '<p class="empty-message">Your wishlist is empty.</p>';
+        return;
+    }
+
+    for (let i = 0; i < wishlist.length; i++) {
+        let product = getProduct(wishlist[i]);
+
+        if (!product) continue;
+
+        wishlistItems.innerHTML += `
+            <div class="product-card">
+                <img src="${product.image}" alt="${product.name}">
+
+                <h3>${product.name}</h3>
+
+                <p class="product-category">${product.category}</p>
+
+                <p>${product.description}</p>
+
+                <p class="price">$${product.price.toFixed(2)}</p>
+
+                <button class="button"
+                    onclick="addToCart(${product.id})">
+                    Add to Cart
+                </button>
+
+                <button class="remove-button"
+                    onclick="toggleWishlist(${product.id})">
+                    Remove from Wishlist
+                </button>
+            </div>
+        `;
+    }
+}
+
+
+//displays the items when each page loads
+displayProducts();
+displayCart();
+displayWishlist();
+updateCounts();
+
+
