@@ -1,3 +1,708 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
 
+
+/* general styling for pages */
+* {
+    box-sizing: border-box;
+    
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    margin: 0;
+    background-color: #F0EFF4;
+    color: #201D29;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+}
+
+main{
+    flex: 1;
+}
+
+h1, h2, h3{
+    font-family: 'Barlow Condensed', sans-serif;
+    margin-top: 0;
+}
+h1{
+    font-size: 3em;
+    font-weight: 700;
+}
+h2{
+    font-size: 2em;
+    font-weight: 600;
+}
+h3{
+    font-size: 1.5em;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input{
+    font-family: 'DM Sans', sans-serif;
+}
+button {
+    cursor: pointer;
+}
+
+
+/* nav bar */
+header{
+    background-color: #201D29;
+    color: #F0EFF4;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+}
+
+.logo{
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.8em;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+.nav-links{
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+.nav-links a{
+    font-size: 0.95em;
+    transition: color 0.3s;
+}
+.nav-links a:hover{
+    color: #C4B5F0;
+}
+#cart-count, #wishlist-count{
+    color: #C4B5F0;
+    font-weight: 700;
+}
+
+
+/* main banner on the home page */
+.hero{
+    background-color: #201D29;
+    background-image: linear-gradient(to right, #201D29 25%, transparent),
+                      url('images/hero.jpg');
+    background-size: cover;
+    background-position: center;
+    color: #F0EFF4;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+}
+.hero-text{
+    max-width: 550px;
+    animation: slideIn 0.8s ease-out;
+}
+.hero h1{
+    font-size: 5em;
+    text-transform: uppercase;
+    line-height: 0.95;
+    margin: 20px 0;
+}
+.hero p{
+    line-height: 1.6;
+    color: #C4B5F0;
+}
+.hero p:first-child{
+    font-size: 0.85em;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+
+/* buttons used throughout the website */
+.button{
+    display: inline-block;
+    background-color: #6145B5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 25px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.15em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+.button:hover{
+    background-color: #49318F;
+    transform: translateY(-2px);
+}
+.button:active{
+    transform: scale(0.96);
+}
+button:disabled{
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* shopping section */
+.shop {
+    padding: 50px 5%;
+    max-width: 1400px;
+    margin: auto;
+    scroll-margin-top: 100px;
+}
+.shop-heading{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.shop-heading h2{
+    text-transform: uppercase;
+    font-size: 2.5em;
+    margin: 0;
+}
+
+#search{
+    width: 280px;
+    padding: 12px;
+    border: 1px solid #BFC3CD;
+    border-radius: 5px;
+    background-color: white;
+    font-size: 0.95em;
+}
+
+
+/* category filter buttons */
+.filters{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+.filter-button{
+    background-color: #C4B5F0;
+    color: #201D29;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 0.9em;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+}
+.filter-button:hover{
+    background-color: #A994E5;
+}
+.filter-button.active{
+    background-color: #6145B5;
+    color: white;
+}
+
+
+/* grid that holds all the products */
+.product-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+
+/* individual product cards */
+.product-card{
+    background-color: white;
+    border: 1px solid #BFC3CD;
+    border-radius: 8px;
+    padding: 18px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeIn 0.5s ease-out;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(32, 29, 41, 0.12);
+}
+.product-card img{
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    background-color: #F0EFF4;
+    border-radius: 5px;
+    padding: 15px;
+}
+.product-card h3{
+    font-size: 1.7em;
+    margin: 15px 0 5px;
+}
+.product-card p{
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+.product-category{
+    color: #686477;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.price {
+    color: #6145B5;
+    font-size: 1.3em !important;
+    font-weight: 700;
+}
+
+.product-card .button {
+    width: 100%;
+    margin-top: auto;
+}
+
+
+/* heart button for the wishlist */
+.wishlist-button {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    background-color: white;
+    color: #6145B5;
+    border: 1px solid #C4B5F0;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.5em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s, transform 0.2s;
+}
+.wishlist-button:hover {
+    background-color: #C4B5F0;
+    transform: scale(1.1);
+}
+.wishlist-button.active {
+    background-color: #6145B5;
+    color: white;
+}
+
+
+/* general layout for the other pages */
+.page-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+.page-container h1 {
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+.page-container > p {
+    color: #686477;
+    margin-bottom: 30px;
+}
+
+
+/* cart and checkout layouts */
+.cart-layout, .checkout-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    align-items: start;
+    margin-bottom: 30px;
+}
+
+
+/* individual items in the shopping cart */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: white;
+    border: 1px solid #BFC3CD;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+.cart-item img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    background-color: #F0EFF4;
+    border-radius: 5px;
+    padding: 10px;
+}
+.cart-info {
+    flex: 1;
+}
+.cart-info h3 {
+    margin-bottom: 5px;
+}
+
+
+/* buttons that change the quantity */
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0;
+}
+.quantity-controls button {
+    background-color: #C4B5F0;
+    color: #201D29;
+    border: none;
+    border-radius: 4px;
+    width: 30px;
+    height: 30px;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+}
+.quantity-controls button:hover{
+    background-color: #6145B5;
+    color: white;
+}
+
+
+/* remove item buttons */
+
+.remove-button{
+    background-color: transparent;
+    color: #6145B5;
+    border: none;
+    padding: 5px 0;
+    font-size: 0.85em;
+    text-decoration: underline;
+}
+.remove-button:hover{
+    color: #201D29;
+}
+
+
+/* order summary on cart and checkout pages */
+.order-summary{
+    background-color: white;
+    border: 1px solid #BFC3CD;
+    border-radius: 8px;
+    padding: 25px;
+}
+.order-summary h2{
+    margin-bottom: 20px;
+}
+.order-summary p{
+    line-height: 1.6;
+}
+.order-summary h3{
+    color: #6145B5;
+}
+.order-summary hr{
+    border: none;
+    border-top: 1px solid #BFC3CD;
+    margin: 20px 0;
+}
+.order-summary .button{
+    width: 100%;
+}
+
+
+/* checkout form */
+#checkout-form{
+    background-color: white;
+    border: 1px solid #BFC3CD;
+    border-radius: 8px;
+    padding: 30px;
+}
+
+#checkout-form label{
+    display: block;
+    font-weight: 600;
+    font-size: 0.9em;
+    margin-bottom: 6px;
+}
+#checkout-form input{
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #BFC3CD;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+#checkout-form p{
+    color: #686477;
+    font-size: 0.85em;
+    line-height: 1.5;
+}
+
+#checkout-form .button{
+    width: 100%;
+    margin-top: 15px;
+}
+
+input:focus{
+    outline: 2px solid #6145B5;
+    border-color: #6145B5;
+}
+
+
+/* messages displayed by javascript */
+.empty-message{
+    background-color: white;
+    color: #686477;
+    text-align: center;
+    padding: 40px 20px;
+    border-radius: 8px;
+    grid-column: 1 / -1;
+}
+
+#order-message:not(:empty){
+    background-color: #C4B5F0;
+    color: #201D29;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 25px;
+    text-align: center;
+    animation: fadeIn 0.5s ease-out;
+}
+
+
+/* small notification when adding or saving an item */
+.notification{
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: #201D29;
+    color: white;
+    border-left: 5px solid #C4B5F0;
+    border-radius: 5px;
+    padding: 15px 25px;
+    z-index: 20;
+    max-width: calc(100% - 50px);
+    animation: notificationSlide 0.4s ease-out;
+}
+
+
+/* footer */
+footer{
+    background-color: #201D29;
+    color: #F0EFF4;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 30px;
+}
+footer h2{
+    font-size: 2.5em;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+footer p{
+    color: #BFC3CD;
+    font-size: 0.85em;
+}
+
+
+/* animation that makes the banner text slide in when the page loads */
+@keyframes slideIn{
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* animation that makes products slowly appear */
+@keyframes fadeIn{
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* animation makes the notification slide up from the bottom */
+@keyframes notificationSlide{
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* animation products appear at slightly different times */
+.product-card:nth-child(3n + 1){
+    animation-delay: 0.05s;
+    animation-fill-mode: backwards;
+}
+.product-card:nth-child(3n + 2){
+    animation-delay: 0.15s;
+    animation-fill-mode: backwards;
+}
+.product-card:nth-child(3n + 3){
+    animation-delay: 0.25s;
+    animation-fill-mode: backwards;
+}
+
+
+/* responsiveness for tablets/medium screen sizes */
+@media screen and (max-width: 900px){
+    .product-grid{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1{
+        font-size: 4em;
+    }
+    .hero{
+        min-height: 350px;
+    }
+
+    .nav-links{
+        gap: 15px;
+    }
+
+    .cart-layout, .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* responsiveness for phone/smaller screen sizes */
+@media screen and (max-width: 600px) {
+    nav{
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px;
+    }
+    .nav-links{
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    .nav-links a {
+        font-size: 0.85em;
+    }
+
+    .logo{
+        font-size: 2.3em;
+    }
+
+    .hero{
+        min-height: 300px;
+        padding: 35px 20px;
+        background-image: linear-gradient(
+            rgba(32, 29, 41, 0.8),
+            rgba(32, 29, 41, 0.8)
+        ), url('images/hero.jpg');
+    }
+    .hero h1{
+        font-size: 3em;
+    }
+    .hero p{
+        font-size: 0.9em;
+    }
+
+    .shop{
+        padding: 30px 5%;
+        scroll-margin-top: 140px;
+    }
+    .shop-heading{
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .shop-heading h2{
+        font-size: 2em;
+    }
+
+    #search{
+        width: 100%;
+    }
+
+    .filters{
+        gap: 8px;
+    }
+    .filter-button{
+        padding: 8px 12px;
+        font-size: 0.8em;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .product-card img{
+        height: 200px;
+    }
+
+    .page-container {
+        margin: 25px auto;
+    }
+    .page-container h1{
+        font-size: 2.5em;
+    }
+
+    .cart-item{
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 15px;
+    }
+    .cart-item img{
+        width: 85px;
+        height: 85px;
+    }
+
+    #checkout-form, .order-summary {
+        padding: 20px;
+    }
+
+    .notification {
+        bottom: 15px;
+        right: 15px;
+        max-width: calc(100% - 30px);
+        font-size: 0.85em;
+    }
+}
+
+
+/* This turns off animations if the user prefers less movement */
+@media (prefers-reduced-motion: reduce){
+    html{
+        scroll-behavior: auto;
+    }
+
+    *{
+        animation: none !important;
+        transition: none !important;
+    }
+}

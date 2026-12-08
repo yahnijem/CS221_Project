@@ -79,7 +79,4 @@ const products = [
         category: "Books",
         price: 21.99,
         image: "images/piano-book.jpg",
-        description: "Build your piano skills with easy step by step lessons."
-    }
-];
-
+        description: "Build your piano skills with easy step by step lessons
