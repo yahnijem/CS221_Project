@@ -6,7 +6,7 @@ const products = [
         name: "Electric Guitar",
         category: "Instruments",
         price: 249.99,
-        image: "images/electric-guitar.jpg",
+        image: "images/electric-guitar.webp",
         description: "A classic electric guitar for beginners and experienced players."
     },
 
@@ -15,7 +15,7 @@ const products = [
         name: "Acoustic Guitar",
         category: "Instruments",
         price: 179.99,
-        image: "images/acoustic-guitar.jpg",
+        image: "images/acoustic-guitar.webp",
         description: "A warm and natural sound perfect for everyday playing."
     },
 
@@ -24,7 +24,7 @@ const products = [
         name: "Digital Keyboard",
         category: "Instruments",
         price: 199.99,
-        image: "images/keyboard.jpg",
+        image: "images/keyboard.png",
         description: "A versatile keyboard for practicing and creating music."
     },
 
@@ -33,7 +33,7 @@ const products = [
         name: "Studio Headphones",
         category: "Equipment",
         price: 79.99,
-        image: "images/headphones.jpg",
+        image: "images/headphones.webp",
         description: "Comfortable headphones for recording and listening to music."
     },
 
@@ -42,7 +42,7 @@ const products = [
         name: "Studio Microphone",
         category: "Equipment",
         price: 89.99,
-        image: "images/microphone.jpg",
+        image: "images/microphone.webp",
         description: "Capture clear vocals and instruments from your own studio."
     },
 
@@ -51,7 +51,7 @@ const products = [
         name: "Guitar Amplifier",
         category: "Equipment",
         price: 129.99,
-        image: "images/amplifier.jpg",
+        image: "images/amplifier.webp",
         description: "Bring your guitar to life with powerful and adjustable sound."
     },
 
@@ -60,7 +60,7 @@ const products = [
         name: "Beginner Guitar Guide",
         category: "Books",
         price: 19.99,
-        image: "images/guitar-book.jpg",
+        image: "images/guitar-book.webp",
         description: "Learn basic chords, techniques, and your first songs."
     },
 
@@ -69,7 +69,7 @@ const products = [
         name: "Music Theory 101",
         category: "Books",
         price: 24.99,
-        image: "images/theory-book.jpg",
+        image: "images/theory.webp",
         description: "An introduction to notes, rhythm, scales, and music theory."
     },
     
@@ -78,5 +78,7 @@ const products = [
         name: "Essential Piano Lessons",
         category: "Books",
         price: 21.99,
-        image: "images/piano-book.jpg",
-        description: "Build your piano skills with easy step by step lessons
+        image: "images/piano-book.webp",
+        description: "Build your piano skills with easy step by step lessons."
+    }
+]
