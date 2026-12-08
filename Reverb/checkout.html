@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Reverb | Checkout</title>
+    <link rel="stylesheet" href="style.css">
     <script src="products.js" defer></script>
     <script src="script.js" defer></script>
 </head>
@@ -26,4 +27,68 @@
 
     <main class="page-container">
         <h1>Checkout</h1>
-  
+        <p>Complete your order below.</p>
+
+        <div class="checkout-layout">
+
+            <!-- customer information -->
+            <form id="checkout-form">
+
+                <h2>Shipping Information</h2>
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Jane Doe" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="jdoe@example.com" required>
+
+                <label for="address">Street Address</label>
+                <input type="text" id="address" required>
+
+                <label for="city">City</label>
+                <input type="text" id="city" required>
+
+                <label for="state">State</label>
+                <input type="text" id="state" required>
+
+                <label for="zip">Zip Code</label>
+                <input type="text" id="zip" required>
+
+                <p>
+                    Thank you for shopping with us!
+                </p>
+
+                <button type="submit" class="button">Place your order.</button>
+
+            </form>
+
+            <!-- shows the items and total before placing order -->
+            <div class="order-summary">
+
+                <h2>Order Summary</h2>
+
+                <div id="checkout-items">
+                </div>
+                <hr>
+
+                <h3>Total: $<span id="checkout-total">0.00</span></h3>
+
+            </div>
+
+        </div>
+
+        <!-- order confirmation will be displayed here -->
+        <div id="order-message" aria-live="polite">
+        </div>
+
+        <a href="cart.html" class="button">Back to Cart</a>
+    </main>
+
+
+    <footer>
+        <h2>REVERB.</h2>
+        <p>For musicians, creators, and music lovers.</p>
+        <p>&copy; 2026 Reverb. All rights reserved.</p>
+    </footer>
+</body>
+</html>

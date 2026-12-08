@@ -1,2 +1,7 @@
 # CS221_Project
-This is the repository for everyone to push and pull code for the project.
+
+# Reverb - Music Store
+
+## Project Description
+
+Reverb is an interactive o
