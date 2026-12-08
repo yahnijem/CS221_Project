@@ -24,7 +24,7 @@ const products = [
         name: "Digital Keyboard",
         category: "Instruments",
         price: 199.99,
-        image: "images/keyboard.png",
+        image: "images/keyboard.webp",
         description: "A versatile keyboard for practicing and creating music."
     },
 
