@@ -308,10 +308,110 @@ function displayWishlist() {
 }
 
 
+
+
+// displays the order summary on the checkout page
+function displayCheckout() {
+    let checkoutItems = document.getElementById("checkout-items");
+
+    if (checkoutItems === null) {
+        return;
+    }
+
+    checkoutItems.innerHTML = "";
+
+    let subtotal = 0;
+
+    if (cart.length === 0) {
+        checkoutItems.innerHTML =
+            '<p class="empty-message">Your cart is empty.</p>';
+    }
+
+    for (let i = 0; i < cart.length; i++) {
+        let item = cart[i];
+        let product = getProduct(item.id);
+
+        if (!product) continue;
+
+        let itemTotal = product.price * item.quantity;
+        subtotal += itemTotal;
+
+        checkoutItems.innerHTML += `
+            <div class="checkout-item">
+                <p>${product.name} x ${item.quantity}</p>
+                <p>$${itemTotal.toFixed(2)}</p>
+            </div>
+        `;
+    }
+
+    let subtotalElement = document.getElementById("checkout-subtotal");
+    let totalElement = document.getElementById("checkout-total");
+
+    if (subtotalElement) {
+        subtotalElement.textContent = subtotal.toFixed(2);
+    }
+
+    if (totalElement) {
+        totalElement.textContent = subtotal.toFixed(2);
+    }
+}
+
+
+// creates confetti when an order is successfully placed
+function showConfetti() {
+    let confettiContainer = document.createElement("div");
+    confettiContainer.className = "confetti-container";
+
+    for (let i = 0; i < 100; i++) {
+        let confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "%";
+        confetti.style.animationDelay = Math.random() * 2 + "s";
+        confetti.style.animationDuration = (2 + Math.random() * 2) + "s";
+        confettiContainer.appendChild(confetti);
+    }
+
+    document.body.appendChild(confettiContainer);
+
+    setTimeout(function() {
+        confettiContainer.remove();
+    }, 5000);
+}
+
+
+// places the order
+if (checkoutForm !== null) {
+    checkoutForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        if (cart.length === 0) {
+            document.getElementById("order-message").textContent =
+                "Your cart is empty. Please add items before placing an order.";
+            return;
+        }
+
+        let orderMessage = document.getElementById("order-message");
+
+        orderMessage.textContent = "Order Successfully Placed!";
+        orderMessage.classList.add("order-success");
+
+        checkoutForm.style.display = "none";
+
+        // clears the cart after the order is placed
+        cart = [];
+        saveData();
+        updateCounts();
+
+        showConfetti();
+    });
+}
+
+
 //displays the items when each page loads
 displayProducts();
 displayCart();
 displayWishlist();
+displayCheckout();
 updateCounts();
 
 
